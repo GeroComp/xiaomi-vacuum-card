@@ -1,16 +1,52 @@
 # Xiaomi vysavač – karta pro Home Assistant
 
+Lovelace karta pro přehled a ovládání robotického vysavače Xiaomi.
+
+![Náhled karty](preview.png)
+
+*Náhled s ukázkovými hodnotami.*
+
+## Funkce
+
+- Stav vysavače, nabíjení, baterie a sací výkon.
+- Životnost filtru, hlavního a bočního kartáče a sáčku.
+- Tlačítka Spustit, Pozastavit, Zastavit a Do stanice.
+- Ikona baterie mění tvar i barvu podle nabití a ukazuje nabíjení.
+- Modré linky během vysávání pulsují od středu ke krajům.
+- Celá karta se škáluje společně.
+- Vizuální editor entit a vlastního pozadí.
+- Více karet pro více vysavačů.
+
 ## Instalace přes HACS
-1. HACS → ⋮ → Vlastní repozitáře, vložte adresu repozitáře, typ **Dashboard**.
-2. Stáhněte kartu a obnovte prohlížeč (Ctrl+F5).
-3. Přidejte kartu:
+
+1. Otevřete **HACS → ⋮ → Vlastní repozitáře**.
+2. Vložte adresu tohoto repozitáře, typ **Dashboard**.
+3. Stáhněte kartu a obnovte prohlížeč (Ctrl+F5).
+4. Přidejte kartu:
 
 ```yaml
 type: custom:xiaomi-vacuum-card
 ```
 
 ## Ruční instalace
-Zkopírujte oba soubory z `dist` do `/config/www/` a přidejte zdroj `/local/xiaomi-vacuum-card.js` jako modul JavaScript.
+
+1. Zkopírujte oba soubory z `dist` do `/config/www/`.
+2. Přidejte zdroj `/local/xiaomi-vacuum-card.js` jako **modul JavaScript**.
+3. Obnovte stránku (Ctrl+F5).
 
 ## Nastavení
-Entity a vlastní pozadí (`image`) upravíte v editoru karty.
+
+Výchozí entity odpovídají modelu `d109gl`. Pro jiný vysavač vyberte v editoru všechny entity.
+
+```yaml
+type: custom:xiaomi-vacuum-card
+# image: /local/moje_pozadi.jpg   # prázdné = přibalený obrázek
+entities:
+  vacuum: vacuum.xiaomi_d109gl_8a3e_robot_cleaner
+  charging: sensor.xiaomi_d109gl_8a3e_charging_state
+  battery: sensor.xiaomi_d109gl_8a3e_battery_level
+  filter: sensor.xiaomi_d109gl_8a3e_filter_life_level
+  brush: sensor.xiaomi_d109gl_8a3e_brush_life_level
+  side_brush: sensor.xiaomi_d109gl_8a3e_brush_life_level_2
+  dust_bag: sensor.xiaomi_d109gl_8a3e_dust_bag_life_level
+```
