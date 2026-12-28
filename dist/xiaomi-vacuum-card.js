@@ -16,7 +16,7 @@ const BUTTONS = [
 ];
 
 class XiaomiVacuumCard extends HTMLElement {
-  static getConfigElement() { return document.createElement('xiaomi-vacuum-card-editor'); }
+  static getConfigElement() { return document.createElement('xiaomi-x20max-card-editor'); }
   static getStubConfig() { return {}; }
   getCardSize() { return 4; }
 
@@ -133,7 +133,7 @@ class XiaomiVacuumCardEditor extends HTMLElement {
   }
 }
 
-customElements.define('xiaomi-vacuum-card', XiaomiVacuumCard);
-customElements.define('xiaomi-vacuum-card-editor', XiaomiVacuumCardEditor);
+customElements.define('xiaomi-x20max-card', XiaomiVacuumCard);
+customElements.define('xiaomi-x20max-card-editor', XiaomiVacuumCardEditor);
 window.customCards = window.customCards || [];
-window.customCards.push({ type: 'xiaomi-vacuum-card', name: 'Xiaomi vysavač', description: 'Přehled a ovládání robotického vysavače' });
+window.customCards.push({ type: 'xiaomi-x20max-card', name: 'Xiaomi X20 Max', description: 'Přehled a ovládání robotického vysavače' });
