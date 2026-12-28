@@ -12,7 +12,8 @@ Lovelace karta pro přehled a ovládání robotického vysavače Xiaomi.
 - Životnost filtru, hlavního a bočního kartáče a sáčku.
 - Tlačítka Spustit, Pozastavit, Zastavit a Do stanice.
 - Ikona baterie mění tvar i barvu podle nabití a ukazuje nabíjení.
-- Modré linky během vysávání pulsují od středu ke krajům.
+- Linky během uklízení ožívají: záře od středu, pulz od středu, dýchání, běžící světlo, blikání, dvojité bliknutí, pohyblivé úseky nebo bez animace.
+- Volitelná barva linek a záře. Při chybě vysavače linky červeně blikají.
 - Celá karta se škáluje společně.
 - Vizuální editor entit a vlastního pozadí.
 - Více karet pro více vysavačů.
@@ -41,6 +42,9 @@ Výchozí entity odpovídají modelu `d109gl`. Pro jiný vysavač vyberte v edit
 ```yaml
 type: custom:xiaomi-x20max-card
 # image: /local/moje_pozadi.jpg   # prázdné = přibalený obrázek
+line_style: glow                  # glow, grow, breathe, run, blink, flash, segments, none
+line_color: [0, 200, 255]         # nebo '#00c8ff'
+glow_color: [214, 247, 255]
 entities:
   vacuum: vacuum.xiaomi_d109gl_8a3e_robot_cleaner
   charging: sensor.xiaomi_d109gl_8a3e_charging_state
