@@ -42,9 +42,10 @@ class XiaomiVacuumCard extends HTMLElement {
       `<button class="row info" data-k="${key}" style="top:${y}%;${style}"><ha-icon icon="${icon}"></ha-icon><span data-v="${key}"></span></button>`;
     this.shadowRoot.innerHTML = `
     <style>
-      ha-card { overflow: hidden; border-radius: 12px; }
-      .wrap { position: relative; container-type: inline-size; aspect-ratio: 513 / 203; color: #fff; text-shadow: 2px 2px 4px #000; }
-      img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      :host { display: block; height: 100%; }
+      ha-card { overflow: hidden; border-radius: 12px; height: 100%; display: flex; flex-direction: column; }
+      .wrap { position: relative; flex: 1 0 auto; width: 100%; container-type: inline-size; aspect-ratio: 513 / 203; color: #fff; text-shadow: 2px 2px 4px #000; }
+      img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
       button { font: inherit; color: inherit; text-shadow: inherit; border: 0; padding: 0; margin: 0; background: none; cursor: pointer; white-space: nowrap; }
       .panel { position: absolute; top: 12%; height: 62%; background: rgba(0,0,0,.5); border-radius: 12px; }
       .left { left: 3.5%; width: 32.5%; }
