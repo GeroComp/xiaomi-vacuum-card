@@ -1,4 +1,4 @@
-# Xiaomi vysavač – karta pro Home Assistant
+# Xiaomi X20 Max – karta pro Home Assistant
 
 Lovelace karta pro přehled a ovládání robotického vysavače Xiaomi.
 
@@ -25,7 +25,7 @@ Lovelace karta pro přehled a ovládání robotického vysavače Xiaomi.
 4. Přidejte kartu:
 
 ```yaml
-type: custom:xiaomi-vacuum-card
+type: custom:xiaomi-x20max-card
 ```
 
 ## Ruční instalace
@@ -39,7 +39,7 @@ type: custom:xiaomi-vacuum-card
 Výchozí entity odpovídají modelu `d109gl`. Pro jiný vysavač vyberte v editoru všechny entity.
 
 ```yaml
-type: custom:xiaomi-vacuum-card
+type: custom:xiaomi-x20max-card
 # image: /local/moje_pozadi.jpg   # prázdné = přibalený obrázek
 entities:
   vacuum: vacuum.xiaomi_d109gl_8a3e_robot_cleaner
