@@ -46,9 +46,13 @@ class XiaomiVacuumCard extends HTMLElement {
       .left { left: 3.5%; width: 32.5%; }
       .right { left: 63%; width: 35%; }
       .line { position: absolute; top: 13%; height: 57%; width: max(2px, .8cqw); border-radius: 12px; background: rgb(0,200,255); }
-      .cleaning .line { animation: grow 1.6s ease-out infinite; box-shadow: 0 0 8px rgb(0,200,255); }
-      @keyframes grow { 0% { clip-path: inset(50% 0); opacity: 1; } 70% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: .2; } }
-      @media (prefers-reduced-motion: reduce) { .cleaning .line { animation: none; } }
+      /* Linka svítí stále, od středu ke krajům se po ní rozlévá jen jas. */
+      .line::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #d6f7ff;
+        box-shadow: 0 0 10px 2px rgb(0,200,255); opacity: 0; }
+      .cleaning .line::after { animation: glow 2s ease-in-out infinite; }
+      @keyframes glow { 0% { clip-path: inset(50% -12px); opacity: 0; } 20% { opacity: 1; }
+        70% { clip-path: inset(-12px); opacity: 1; } 100% { clip-path: inset(-12px); opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .cleaning .line::after { animation: none; } }
       .row { position: absolute; display: flex; align-items: center; transform: translateY(-50%); line-height: 1.2; }
       .info { left: 8.8%; gap: 2.7cqw; font-weight: bold; font-size: 2.75cqw; }
       .info ha-icon { display: flex; --mdc-icon-size: 4.6cqw; }
